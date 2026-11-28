@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hybrid-dns-ad-resolution" tests="12" failures="0" errors="0">
+  <testcase classname="ad-forwarder-pool" name="dns-ad-hq-001" time="0.0048"/>
+  <testcase classname="ad-forwarder-pool" name="dns-ad-los-002" time="0.0086"/>
+  <testcase classname="ad-forwarder-pool" name="dns-ad-lv-003" time="0.0061"/>
+  <testcase classname="cloud-private-resolver" name="dns-cld-aws-004" time="0.0039"/>
+  <testcase classname="cloud-private-resolver" name="dns-cld-az-005" time="0.0052"/>
+  <testcase classname="cloud-private-resolver" name="dns-cld-gcp-006" time="0.0057"/>
+  <testcase classname="dnssec-key-signer" name="dns-sec-ad-010" time="0.0043"/>
+  <testcase classname="dnssec-key-signer" name="dns-sec-dev-012" time="0.0094"/>
+  <testcase classname="dnssec-key-signer" name="dns-sec-frst-011" time="0.0067"/>
+  <testcase classname="split-horizon-router" name="dns-spl-dr-008" time="0.0075"/>
+  <testcase classname="split-horizon-router" name="dns-spl-int-007" time="0.0031"/>
+  <testcase classname="split-horizon-router" name="dns-spl-msh-009" time="0.0024"/>
+</testsuite>

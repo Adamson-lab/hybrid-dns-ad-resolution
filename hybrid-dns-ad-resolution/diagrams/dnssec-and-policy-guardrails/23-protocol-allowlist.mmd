@@ -1,0 +1,11 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px', 'primaryColor': '#0F172A', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#38BDF8', 'lineColor': '#0284C7', 'secondaryColor': '#1E293B', 'tertiaryColor': '#F8FAFC'}}}%%
+classDef boldBox fill:#0F172A,stroke:#38BDF8,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+classDef boldGate fill:#1D4ED8,stroke:#93C5FD,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+classDef boldOk fill:#065F46,stroke:#34D399,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+classDef boldAlert fill:#991B1B,stroke:#FCA5A5,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+flowchart LR
+    PR["<b>protocol</b>"] --> Set{"<b>UDP/TCP 53, DoT 853, DoH 443, AD RPC?</b>"}
+    Set -->|<b>YES</b>| Allow["<b>Approved Protocol</b>"]
+    Set -->|<b>NO</b>| Deny["<b>Reject Protocol</b>"]
+
+linkStyle default stroke:#0284C7,stroke-width:3px;

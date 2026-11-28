@@ -1,0 +1,92 @@
+{
+  "chain_valid": true,
+  "entries": [
+    {
+      "entry_hash": "9c498064d4fb36feebf9638987baa0559dd0fee70df4d94b7981f9d7fa8f9998",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "resolver_id": "dns-ad-hq-001",
+      "seq": 1
+    },
+    {
+      "entry_hash": "4fdb22eee74706c0ea12c79dfe1f93530e9a2a13682cf047f0fb42efe7740491",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "9c498064d4fb36feebf9638987baa0559dd0fee70df4d94b7981f9d7fa8f9998",
+      "resolver_id": "dns-ad-los-002",
+      "seq": 2
+    },
+    {
+      "entry_hash": "4b454fb250c0b6d5149126dbdd0d16716a70d4de38a52ed26f6414d917bf2fed",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "4fdb22eee74706c0ea12c79dfe1f93530e9a2a13682cf047f0fb42efe7740491",
+      "resolver_id": "dns-ad-lv-003",
+      "seq": 3
+    },
+    {
+      "entry_hash": "d9a824556f88e29f8848eda3f28f8a692fcfd49ac8c1dc11031adc8e57cb1bad",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "4b454fb250c0b6d5149126dbdd0d16716a70d4de38a52ed26f6414d917bf2fed",
+      "resolver_id": "dns-cld-aws-004",
+      "seq": 4
+    },
+    {
+      "entry_hash": "0ef00d7416d773c6aed225c0aa03d032b38c2b08d831f88ad6384a3f392f8f19",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "d9a824556f88e29f8848eda3f28f8a692fcfd49ac8c1dc11031adc8e57cb1bad",
+      "resolver_id": "dns-cld-az-005",
+      "seq": 5
+    },
+    {
+      "entry_hash": "3b02bda4772ca6bf0fac6abfc00c7be7f030c1094e9babe109246a521dd0a66b",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "0ef00d7416d773c6aed225c0aa03d032b38c2b08d831f88ad6384a3f392f8f19",
+      "resolver_id": "dns-cld-gcp-006",
+      "seq": 6
+    },
+    {
+      "entry_hash": "a69c62366b89683a84929f1bc75285db711f728a508b4c27ab977d42821840b6",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "3b02bda4772ca6bf0fac6abfc00c7be7f030c1094e9babe109246a521dd0a66b",
+      "resolver_id": "dns-sec-ad-010",
+      "seq": 7
+    },
+    {
+      "entry_hash": "bb1b2b9fa87b873eef967f325721e82f13ab0a76f4e951b70ada84bfb12d465e",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "a69c62366b89683a84929f1bc75285db711f728a508b4c27ab977d42821840b6",
+      "resolver_id": "dns-sec-dev-012",
+      "seq": 8
+    },
+    {
+      "entry_hash": "c789cfdc3ac83963b05f81b6acfd84a2ea3198d2d1145265f72862a7284f5fa3",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "bb1b2b9fa87b873eef967f325721e82f13ab0a76f4e951b70ada84bfb12d465e",
+      "resolver_id": "dns-sec-frst-011",
+      "seq": 9
+    },
+    {
+      "entry_hash": "4be6c11fb01ea07346dbcfdd4643eb34aedb3fe1766368dccd8c357a5da7e536",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "c789cfdc3ac83963b05f81b6acfd84a2ea3198d2d1145265f72862a7284f5fa3",
+      "resolver_id": "dns-spl-dr-008",
+      "seq": 10
+    },
+    {
+      "entry_hash": "0375d24e179dc5f4fe5fa30d137c0cf09b37b9181a25d3e9385332a6bfaeae7f",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "4be6c11fb01ea07346dbcfdd4643eb34aedb3fe1766368dccd8c357a5da7e536",
+      "resolver_id": "dns-spl-int-007",
+      "seq": 11
+    },
+    {
+      "entry_hash": "42af81a08abcaa2a2f79d8af9154532a187b9b0871fcbc063099828a3c0ee591",
+      "operation": "evaluated_hybrid_dns",
+      "prev_hash": "0375d24e179dc5f4fe5fa30d137c0cf09b37b9181a25d3e9385332a6bfaeae7f",
+      "resolver_id": "dns-spl-msh-009",
+      "seq": 12
+    }
+  ],
+  "entry_count": 12,
+  "head_hash": "42af81a08abcaa2a2f79d8af9154532a187b9b0871fcbc063099828a3c0ee591",
+  "status_message": "ok"
+}

@@ -1,0 +1,4 @@
+provider_id: split-horizon-router
+resolver_engine: SPLIT_BRAIN_VIEW_AND_POLICY_ROUTER
+default_ttl_sec: 90
+enforces_quorum: true

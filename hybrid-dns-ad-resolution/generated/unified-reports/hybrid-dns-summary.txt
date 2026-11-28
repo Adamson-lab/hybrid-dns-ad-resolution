@@ -1,0 +1,16 @@
+HYBRID DNS RESOLUTION WITH ON-PREM ACTIVE DIRECTORY — EXECUTION SUMMARY
+==============================================================================
+[PASS] dns-ad-hq-001 (ad-forwarder-pool/AD_RPC_TCP_UDP) corp.adamson.internal->aws.corp.adamson.internal ttl=120s qps=29400/25000 lat=4.8/15.0ms lag=12/120s
+[PASS] dns-ad-los-002 (ad-forwarder-pool/DNS_UDP_TCP_53) los.corp.adamson.internal->azure.corp.adamson.internal ttl=180s qps=21200/18000 lat=8.6/20.0ms lag=18/180s
+[PASS] dns-ad-lv-003 (ad-forwarder-pool/DOT_853) lv.corp.adamson.internal->gcp.corp.adamson.internal ttl=90s qps=23800/20000 lat=6.1/16.0ms lag=9/120s
+[PASS] dns-cld-aws-004 (cloud-private-resolver/DOT_853) corp.adamson.internal->privatelink.us-east-1.amazonaws.com ttl=60s qps=46500/40000 lat=3.9/12.0ms lag=8/90s
+[PASS] dns-cld-az-005 (cloud-private-resolver/DOH_443) corp.adamson.internal->privatelink.blob.core.windows.net ttl=60s qps=37100/32000 lat=5.2/14.0ms lag=11/90s
+[PASS] dns-cld-gcp-006 (cloud-private-resolver/DNS_UDP_TCP_53) corp.adamson.internal->gcp.internal.adamson.net ttl=120s qps=25900/22000 lat=5.7/15.0ms lag=14/120s
+[PASS] dns-sec-ad-010 (dnssec-key-signer/DOT_853) corp.adamson.internal->signed.adamson.example ttl=300s qps=31900/28000 lat=4.3/12.0ms lag=10/120s
+[PASS] dns-sec-dev-012 (dnssec-key-signer/DNS_UDP_TCP_53) dev.adamson.internal->dev.cloud.internal ttl=60s qps=6800/5000 lat=9.4/25.0ms lag=16/180s
+[PASS] dns-sec-frst-011 (dnssec-key-signer/AD_RPC_TCP_UDP) forest.adamson.internal->trust.adamson.internal ttl=240s qps=22100/19000 lat=6.7/16.0ms lag=22/180s
+[PASS] dns-spl-dr-008 (split-horizon-router/DOH_443) dr.adamson.internal->dr.adamson.example ttl=45s qps=34800/30000 lat=7.5/18.0ms lag=15/120s
+[PASS] dns-spl-int-007 (split-horizon-router/DOT_853) corp.adamson.internal->app.adamson.example ttl=90s qps=58400/50000 lat=3.1/10.0ms lag=6/60s
+[PASS] dns-spl-msh-009 (split-horizon-router/DNS_UDP_TCP_53) mesh.adamson.internal->consul.service.internal ttl=60s qps=74200/65000 lat=2.4/8.0ms lag=5/60s
+------------------------------------------------------------------------------
+TOTAL=12 PASS=12 FAIL=0

@@ -1,0 +1,4 @@
+provider_id: ad-forwarder-pool
+resolver_engine: ONPREM_AD_CONDITIONAL_FORWARDER_MESH
+default_ttl_sec: 120
+enforces_quorum: true

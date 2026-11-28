@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybriddnsctl"
+version = "2.0.0"
+description = "Hybrid DNS resolution with on-prem Active Directory: declarative resolver & forwarder specs, latency/TTL/QPS/replication/DNSSEC/quorum SLA gating, JUnit/CSV/JSON/TXT reports, and SHA-256 audit ledger"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+hybriddnsctl = "hybriddnsctl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,15 @@
+{
+  "allowed_providers": [
+    "ad-forwarder-pool",
+    "cloud-private-resolver",
+    "split-horizon-router",
+    "dnssec-key-signer"
+  ],
+  "allowed_protocols": ["DNS_UDP_TCP_53", "DOT_853", "DOH_443", "AD_RPC_TCP_UDP"],
+  "allowed_environments": ["prod", "staging", "dev", "ad-site", "dr-failover"],
+  "min_node_count": 2,
+  "max_node_count": 32,
+  "min_effective_ttl_sec": 30,
+  "max_replication_lag_sec": 300,
+  "min_qps_capacity": 1000
+}

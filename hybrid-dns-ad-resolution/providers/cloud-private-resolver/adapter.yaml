@@ -1,0 +1,4 @@
+provider_id: cloud-private-resolver
+resolver_engine: MULTICLOUD_PRIVATE_DNS_ENDPOINT_BRIDGE
+default_ttl_sec: 60
+enforces_quorum: true

@@ -1,0 +1,4 @@
+provider_id: dnssec-key-signer
+resolver_engine: DNSSEC_TRUST_ANCHOR_AND_AD_REPLICATION_GUARD
+default_ttl_sec: 300
+enforces_quorum: true

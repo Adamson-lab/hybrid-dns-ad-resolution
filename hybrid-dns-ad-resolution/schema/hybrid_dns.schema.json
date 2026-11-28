@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Declarative Hybrid DNS with On-Prem Active Directory Specification",
+  "type": "object",
+  "required": [
+    "resolver_id",
+    "provider",
+    "environment",
+    "protocol",
+    "ad_domain",
+    "cloud_zone",
+    "node_count",
+    "quorum_nodes_online",
+    "configured_ttl_sec",
+    "min_ttl_floor_sec",
+    "target_qps",
+    "measured_qps",
+    "max_latency_ms",
+    "measured_latency_ms",
+    "replication_lag_sec",
+    "max_replication_lag_sec",
+    "dnssec_validated",
+    "ad_trust_healthy",
+    "owner_team"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "resolver_id": { "type": "string", "minLength": 4, "maxLength": 64 },
+    "provider": {
+      "enum": [
+        "ad-forwarder-pool",
+        "cloud-private-resolver",
+        "split-horizon-router",
+        "dnssec-key-signer"
+      ]
+    },
+    "environment": { "enum": ["prod", "staging", "dev", "ad-site", "dr-failover"] },
+    "protocol": { "enum": ["DNS_UDP_TCP_53", "DOT_853", "DOH_443", "AD_RPC_TCP_UDP"] },
+    "ad_domain": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "cloud_zone": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "node_count": { "type": "integer", "minimum": 2, "maximum": 32 },
+    "quorum_nodes_online": { "type": "integer", "minimum": 1, "maximum": 32 },
+    "configured_ttl_sec": { "type": "integer", "minimum": 1, "maximum": 86400 },
+    "min_ttl_floor_sec": { "type": "integer", "minimum": 5, "maximum": 3600 },
+    "target_qps": { "type": "integer", "minimum": 100, "maximum": 10000000 },
+    "measured_qps": { "type": "integer", "minimum": 0, "maximum": 10000000 },
+    "max_latency_ms": { "type": "number", "minimum": 0.1, "maximum": 2000.0 },
+    "measured_latency_ms": { "type": "number", "minimum": 0.0, "maximum": 2000.0 },
+    "replication_lag_sec": { "type": "integer", "minimum": 0, "maximum": 86400 },
+    "max_replication_lag_sec": { "type": "integer", "minimum": 1, "maximum": 86400 },
+    "dnssec_validated": { "type": "boolean" },
+    "ad_trust_healthy": { "type": "boolean" },
+    "owner_team": { "type": "string", "minLength": 2, "maxLength": 64 }
+  }
+}

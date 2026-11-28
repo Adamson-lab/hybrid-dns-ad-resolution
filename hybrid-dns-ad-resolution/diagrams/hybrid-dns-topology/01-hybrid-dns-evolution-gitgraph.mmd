@@ -1,0 +1,14 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px', 'git0': '#0284C7', 'git1': '#059669', 'git2': '#D97706', 'commitLabelFontSize': '15px'}}}%%
+gitGraph
+   commit id: "AD-Forest-Init"
+   branch cloud-private-dns
+   checkout cloud-private-dns
+   commit id: "R53-Azure-GCP-Zones"
+   checkout main
+   merge cloud-private-dns
+   branch split-horizon-routing
+   checkout split-horizon-routing
+   commit id: "DoT-DoH-Steering"
+   checkout main
+   merge split-horizon-routing
+   commit id: "SHA256-Ledger-Attested"

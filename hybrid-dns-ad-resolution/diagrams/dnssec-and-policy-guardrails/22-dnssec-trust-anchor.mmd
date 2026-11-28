@@ -1,0 +1,11 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px', 'primaryColor': '#0F172A', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#38BDF8', 'lineColor': '#0284C7', 'secondaryColor': '#1E293B', 'tertiaryColor': '#F8FAFC'}}}%%
+classDef boldBox fill:#0F172A,stroke:#38BDF8,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+classDef boldGate fill:#1D4ED8,stroke:#93C5FD,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+classDef boldOk fill:#065F46,stroke:#34D399,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+classDef boldAlert fill:#991B1B,stroke:#FCA5A5,stroke-width:3px,color:#FFFFFF,font-weight:bold;
+flowchart LR
+    DS["<b>dnssec_validated</b>"] --> Gate{"<b>Signed &amp; Valid?</b>"}
+    Gate -->|<b>YES</b>| Pass["<b>DNSSEC Verified</b>"]
+    Gate -->|<b>NO</b>| Fail["<b>DNSSEC Failed</b>"]
+
+linkStyle default stroke:#0284C7,stroke-width:3px;

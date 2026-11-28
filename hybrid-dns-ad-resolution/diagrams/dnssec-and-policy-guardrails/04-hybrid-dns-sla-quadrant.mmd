@@ -1,0 +1,13 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+quadrantChart
+    title Hybrid DNS SLA Risk Matrix (QPS & Latency vs Replication Lag)
+    x-axis Low Latency / High QPS --> High Latency / Low QPS
+    y-axis Low Replication Lag --> High Replication Lag
+    quadrant-1 Watch Replication Lag
+    quadrant-2 Healthy Hybrid Zone
+    quadrant-3 Degraded Throughput
+    quadrant-4 Critical Failover Trigger
+    AD-HQ-Forwarder: [0.22, 0.25]
+    AWS-R53-Inbound: [0.18, 0.16]
+    Split-Horizon-Mesh: [0.15, 0.12]
+    DR-Failover-Zone: [0.35, 0.42]
