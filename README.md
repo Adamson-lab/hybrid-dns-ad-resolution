@@ -23,87 +23,87 @@ Hybrid DNS resolution across on-premises Active Directory and cloud private zone
 ### 1. Hybrid DNS & Active Directory Topology Evolution (Git Graph)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px', 'git0': '#0284C7', 'git1': '#059669', 'git2': '#D97706', 'commitLabelFontSize': '15px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px', 'git0': '#0284C7', 'git1': '#059669', 'git2': '#D97706', 'commitLabelFontSize': '14px'}}}%%
 gitGraph
-   commit id: "AD-Forest-Init"
-   branch cloud-private-dns
-   checkout cloud-private-dns
-   commit id: "R53-Azure-GCP-Zones"
+   commit id: "AD-Forest"
+   branch cloud-dns
+   checkout cloud-dns
+   commit id: "R53-Az-GCP"
    checkout main
-   merge cloud-private-dns
-   branch split-horizon-routing
-   checkout split-horizon-routing
-   commit id: "DoT-DoH-Steering"
+   merge cloud-dns
+   branch split-dns
+   checkout split-dns
+   commit id: "DoT-DoH"
    checkout main
-   merge split-horizon-routing
-   commit id: "SHA256-Ledger-Attested"
+   merge split-dns
+   commit id: "SHA256-Log"
 ```
 
 ### 2. Hybrid DNS Query Resolution Journey (On-Prem AD to Cloud Private Zone)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
 journey
-    title Hybrid DNS Query Resolution Path (On-Prem AD to Cloud Private Zone)
-    section On-Premises Active Directory
-      Client queries corp.adamson.internal: 5: Workstation, Member Server
-      Conditional forwarder evaluates rule: 5: AD DNS Forwarder Pool
-    section Hybrid Transport & Quorum
-      DoT / DoH / AD RPC traverses link: 4: Encrypted Transport
-      Quorum & AD replication lag verified: 5: Quorum Gate
-    section Cloud Private Resolution & Audit
-      Private zone answers A/AAAA/SRV: 5: Cloud Private Resolver
-      SHA-256 ledger records evaluation: 5: Audit Ledger
+    title Hybrid DNS Query Flow
+    section On-Prem AD
+      Query corp.internal: 5: Client, AD DNS
+      Check forwarder: 5: Forwarder
+    section Hybrid Link
+      Send DoT / DoH: 4: Transport
+      Check lag & quorum: 5: Quorum
+    section Cloud & Audit
+      Answer private zone: 5: Cloud DNS
+      Log SHA-256 hash: 5: Ledger
 ```
 
 ### 3. Hybrid DNS Architecture Mindmap
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
 mindmap
-  root((HYBRID DNS + ON-PREM AD))
-    On-Premises AD
-      Domain Controllers & SYSVOL
+  root((HYBRID DNS + AD))
+    On-Prem AD
+      Domain Controllers
       Conditional Forwarders
-      Forest Trusts & Replication Lag
+      Forest Trusts & Lag
     Cloud Private DNS
-      AWS Route 53 Inbound/Outbound
-      Azure Private DNS & PrivateLink
-      GCP Cloud DNS Private Zones
-    Split-Horizon & Security
-      Internal vs External Views
-      DoT 853 & DoH 443 & DNSSEC
-      SHA-256 Tamper-Evident Ledger
+      AWS Route 53
+      Azure Private DNS
+      GCP Cloud DNS
+    Security & Audit
+      Split-Horizon Views
+      DoT 853 & DoH 443
+      SHA-256 Ledger
 ```
 
 ### 4. Hybrid DNS SLA Risk Matrix (Quadrant View)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
 quadrantChart
-    title Hybrid DNS SLA Risk Matrix (QPS & Latency vs Replication Lag)
-    x-axis Low Latency / High QPS --> High Latency / Low QPS
-    y-axis Low Replication Lag --> High Replication Lag
-    quadrant-1 Watch Replication Lag
-    quadrant-2 Healthy Hybrid Zone
-    quadrant-3 Degraded Throughput
-    quadrant-4 Critical Failover Trigger
-    AD-HQ-Forwarder: [0.22, 0.25]
-    AWS-R53-Inbound: [0.18, 0.16]
-    Split-Horizon-Mesh: [0.15, 0.12]
-    DR-Failover-Zone: [0.35, 0.42]
+    title DNS SLA Risk Matrix
+    x-axis Fast / High QPS --> Slow / Low QPS
+    y-axis Low Lag --> High Lag
+    quadrant-1 Watch Lag
+    quadrant-2 Healthy SLA
+    quadrant-3 Low Load
+    quadrant-4 Critical Risk
+    AD-HQ: [0.22, 0.25]
+    AWS-R53: [0.18, 0.16]
+    Split-DNS: [0.15, 0.12]
+    DR-Zone: [0.35, 0.42]
 ```
 
 ### 5. Hybrid DNS Verification & Ledger Lifecycle (Timeline)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
 timeline
-    title Hybrid DNS Resolution & AD Replication Verification Lifecycle
-    Phase 1 : Parse YAML Resolver Specs : Schema & Protocol Allowlist Check
-    Phase 2 : Evaluate TTL, QPS & Latency : Check AD Replication & DNSSEC
-    Phase 3 : Verify Quorum Majority : Tag Cache & Trust Posture
-    Phase 4 : Export JSON, CSV & JUnit : Append SHA-256 Audit Chain
+    title DNS Verification Pipeline
+    Stage 1 : Parse YAML : Schema & Bounds Check
+    Stage 2 : Check SLAs : TTL, QPS, Latency & Lag
+    Stage 3 : Verify Trust : DNSSEC, AD Trust & Quorum
+    Stage 4 : Export Proof : JSON, CSV, JUnit & SHA-256
 ```
 
 All 45 unique Mermaid diagrams (5 core views above plus 40 specialized diagrams) are stored under `diagrams/` (`diagrams/hybrid-dns-topology/`, `diagrams/ad-zone-replication-and-trusts/`, `diagrams/split-brain-and-failover-flows/`, `diagrams/dnssec-and-policy-guardrails/`, and `diagrams/audit-ledger-and-observability/`).

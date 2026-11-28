@@ -1,12 +1,12 @@
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
 journey
-    title Hybrid DNS Query Resolution Path (On-Prem AD to Cloud Private Zone)
-    section On-Premises Active Directory
-      Client queries corp.adamson.internal: 5: Workstation, Member Server
-      Conditional forwarder evaluates rule: 5: AD DNS Forwarder Pool
-    section Hybrid Transport & Quorum
-      DoT / DoH / AD RPC traverses link: 4: Encrypted Transport
-      Quorum & AD replication lag verified: 5: Quorum Gate
-    section Cloud Private Resolution & Audit
-      Private zone answers A/AAAA/SRV: 5: Cloud Private Resolver
-      SHA-256 ledger records evaluation: 5: Audit Ledger
+    title Hybrid DNS Query Flow
+    section On-Prem AD
+      Query corp.internal: 5: Client, AD DNS
+      Check forwarder: 5: Forwarder
+    section Hybrid Link
+      Send DoT / DoH: 4: Transport
+      Check lag & quorum: 5: Quorum
+    section Cloud & Audit
+      Answer private zone: 5: Cloud DNS
+      Log SHA-256 hash: 5: Ledger

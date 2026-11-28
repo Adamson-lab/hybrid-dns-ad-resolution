@@ -1,4 +1,4 @@
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px', 'primaryColor': '#0F172A', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#38BDF8', 'lineColor': '#0284C7', 'secondaryColor': '#1E293B', 'tertiaryColor': '#F8FAFC'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px', 'primaryColor': '#0F172A', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#38BDF8', 'lineColor': '#0284C7'}}}%%
 classDef boldBox fill:#0F172A,stroke:#38BDF8,stroke-width:3px,color:#FFFFFF,font-weight:bold;
 classDef boldGate fill:#1D4ED8,stroke:#93C5FD,stroke-width:3px,color:#FFFFFF,font-weight:bold;
 classDef boldOk fill:#065F46,stroke:#34D399,stroke-width:3px,color:#FFFFFF,font-weight:bold;
@@ -7,5 +7,4 @@ flowchart TB
     Res["<b>HybridDnsResult</b>"] --> T1["<b>critical_hybrid_dns / nonprod_hybrid_dns</b>"]
     Res --> T2["<b>cache_friendly_ttl_60s_plus / low_ttl_sub60s</b>"]
     Res --> T3["<b>dnssec_and_ad_trust_verified / ttl_qps_latency_compliant</b>"]
-
 linkStyle default stroke:#0284C7,stroke-width:3px;

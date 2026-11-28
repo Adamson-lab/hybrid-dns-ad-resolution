@@ -1,15 +1,15 @@
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
 mindmap
-  root((HYBRID DNS + ON-PREM AD))
-    On-Premises AD
-      Domain Controllers & SYSVOL
+  root((HYBRID DNS + AD))
+    On-Prem AD
+      Domain Controllers
       Conditional Forwarders
-      Forest Trusts & Replication Lag
+      Forest Trusts & Lag
     Cloud Private DNS
-      AWS Route 53 Inbound/Outbound
-      Azure Private DNS & PrivateLink
-      GCP Cloud DNS Private Zones
-    Split-Horizon & Security
-      Internal vs External Views
-      DoT 853 & DoH 443 & DNSSEC
-      SHA-256 Tamper-Evident Ledger
+      AWS Route 53
+      Azure Private DNS
+      GCP Cloud DNS
+    Security & Audit
+      Split-Horizon Views
+      DoT 853 & DoH 443
+      SHA-256 Ledger

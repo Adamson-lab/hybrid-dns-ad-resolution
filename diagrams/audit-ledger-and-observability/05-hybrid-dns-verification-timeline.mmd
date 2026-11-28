@@ -1,7 +1,7 @@
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '17px'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
 timeline
-    title Hybrid DNS Resolution & AD Replication Verification Lifecycle
-    Phase 1 : Parse YAML Resolver Specs : Schema & Protocol Allowlist Check
-    Phase 2 : Evaluate TTL, QPS & Latency : Check AD Replication & DNSSEC
-    Phase 3 : Verify Quorum Majority : Tag Cache & Trust Posture
-    Phase 4 : Export JSON, CSV & JUnit : Append SHA-256 Audit Chain
+    title DNS Verification Pipeline
+    Stage 1 : Parse YAML : Schema & Bounds Check
+    Stage 2 : Check SLAs : TTL, QPS, Latency & Lag
+    Stage 3 : Verify Trust : DNSSEC, AD Trust & Quorum
+    Stage 4 : Export Proof : JSON, CSV, JUnit & SHA-256
